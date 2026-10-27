@@ -51,6 +51,10 @@ will not show up here. And a log line means a *fetch happened*, not that the
 bytes were necessarily used to train anything. Treat this as "who's politely
 crawling me," not "have I been scraped," which is unknowable from logs alone.
 
+Self-identifying bots that aren't in BOTS get a short UNRECOGNIZED BOTS section
+at the end (token, request count, a sample UA), so a crawler missing from the
+list shows up as a candidate instead of disappearing.
+
 The list of crawlers lives in BOTS below; add or prune to taste. Note the class
 of AI training this approach structurally cannot see: Google-Extended and
 Applebot-Extended are robots.txt *tokens*, not User-Agents. No request ever
@@ -205,10 +209,44 @@ BOTS = [
     ("PerplexityBot",                    r"PerplexityBot"),
     ("Perplexity-User",                  r"Perplexity-User"),
     ("Bytespider (ByteDance)",           r"Bytespider"),
-    ("Amazonbot",                        r"Amazonbot"),
+    # Amazon split its search crawler off as Amzn-SearchBot ("does not crawl
+    # content for generative AI model training"), leaving Amazonbot as the one
+    # that "may be used to train Amazon AI models" (developer.amazon.com/amazonbot).
+    ("Amazonbot (Amazon, training)",     r"Amazonbot"),
+    ("Amzn-SearchBot (Amazon, search)",  r"Amzn-SearchBot"),
+    ("Amzn-User (Amazon, on-demand)",    r"Amzn-User"),
     ("Applebot",                         r"Applebot"),
     ("Meta / Facebook AI",               r"Meta-ExternalAgent|meta-externalfetcher|FacebookBot"),
     ("cohere-ai (Cohere)",               r"cohere-ai"),
+    # Same training / search / on-demand split as Anthropic's, each per the
+    # operator's own crawler page (kimi.ai/policies/kimi-crawlers,
+    # docs.mistral.ai/robots, sbintuitions.co.jp/en/bot).
+    ("KimiBot (Moonshot, training)",     r"KimiBot"),
+    ("Kimi-SearchBot (Moonshot, search)", r"Kimi-SearchBot"),
+    ("Kimi-User (Moonshot, on-demand)",  r"Kimi-User"),
+    ("MistralAI-Training (Mistral)",     r"MistralAI-Training"),
+    ("MistralAI-Index (Mistral, search)", r"MistralAI-Index"),
+    ("MistralAI-User (Mistral, on-demand)", r"MistralAI-User"),
+    # allenai.org/crawler documents only AI2Bot; the pattern also catches the
+    # Ai2Bot-Dolma and AI2Bot-DeepResearchEval variants on the community list.
+    ("AI2Bot (Ai2, training)",           r"AI2Bot"),
+    ("SBIntuitionsBot (SoftBank, training)", r"SBIntuitionsBot"),
+    ("SBIntuitions-SearchBot (SoftBank)", r"SBIntuitions-SearchBot"),
+    # Tokens with no first-party documentation found (as of 2026-10-27), only
+    # third-party directories and ai.robots.txt. Listed so a visit is seen: one
+    # showing up here is evidence the token is real, which is the bar for
+    # considering it for the robots.txt diary group.
+    ("QwenBot (Alibaba, unverified)",    r"QwenBot|TongyiBot"),
+    ("DeepSeekBot (unverified)",         r"DeepSeekBot"),
+    ("Grok / xAI (unverified)",          r"GrokBot|xAI-Grok|xAI-SearchBot|Grok-DeepSearch"),
+    ("cohere-training-data-crawler (Cohere, unverified)", r"cohere-training-data-crawler"),
+    ("MoonshotBot / Kimi-Agent (unverified)", r"MoonshotBot|Kimi-Agent"),
+    ("Hunyuan (Tencent, unverified)",    r"Hunyuan"),
+    ("ERNIEBot / YiyanBot (Baidu, unverified)", r"ERNIEBot|YiyanBot"),
+    ("PanguBot (Huawei, unverified)",    r"PanguBot"),
+    ("DoubaoBot / TikTokSpider (ByteDance, unverified)", r"DoubaoBot|TikTokSpider"),
+    ("ChatGLM-Spider (Zhipu, unverified)", r"ChatGLM-Spider"),
+    ("YiBot (01.ai, unverified)",        r"\bYiBot"),
     ("Diffbot",                          r"Diffbot"),
     ("YouBot (You.com)",                 r"YouBot"),
     ("Timpibot",                         r"Timpibot"),
@@ -218,6 +256,24 @@ BOTS = [
     ("DataForSeoBot",                    r"DataForSeoBot"),
 ]
 BOTS = [(label, re.compile(pattern, re.IGNORECASE)) for label, pattern in BOTS]
+
+# Any other self-declared crawler: the first User-Agent token containing one of
+# these words. Not for attribution -- for noticing. BOTS is hand-maintained, and
+# an unlisted UA used to be dropped without a trace, which is how KimiBot,
+# MistralAI-Training and AI2Bot went months without being in either robots.txt
+# or these digests. Matching a token rather than the whole UA groups versions
+# and IPs of one crawler under one name.
+BOTLIKE_RE = re.compile(r"[\w.-]*(?:bot|crawl|spider|scrap|fetch)[\w.-]*",
+                        re.IGNORECASE)
+# Recognized crawlers that aren't AI (search engines, SEO tools, link
+# previewers): totalled in one line rather than listed, so the section stays
+# about unknowns. Grow it from what the section actually shows.
+NOT_AI_RE = re.compile(
+    r"^(Googlebot|AdsBot-Google|Storebot-Google|bingbot|BingPreview|YandexBot|"
+    r"YandexImages|DuckDuckBot|Baiduspider|SeznamBot|Qwantbot|AhrefsBot|"
+    r"SemrushBot|MJ12bot|DotBot|BLEXBot|Twitterbot|Slackbot|Discordbot|"
+    r"TelegramBot|LinkedInBot|Pinterestbot|redditbot)", re.IGNORECASE)
+MAX_UNRECOGNIZED = 25
 
 # nginx "combined" log format:
 #   $remote_addr - $remote_user [$time_local] "$request" $status
@@ -288,6 +344,20 @@ class BotStats:
         return len({(method, path) for _s, method, path, _md in self.hits})
 
 
+class UnrecognizedStats:
+    """A bot-like UA token not in BOTS: just enough to decide whether to add it."""
+
+    def __init__(self):
+        self.requests = 0
+        self.ips = set()
+        self.uas = Counter()    # full User-Agent -> count, for the sample line
+
+    def record(self, ip, user_agent):
+        self.requests += 1
+        self.ips.add(ip)
+        self.uas[user_agent] += 1
+
+
 def host_matches(logged, host):
     """Whether a line's logged $host belongs to `host`.
 
@@ -305,14 +375,17 @@ def host_matches(logged, host):
 
 
 def scan(log_glob, cutoff, host=None):
-    """Return {bot_label: BotStats} for lines at/after cutoff (aware datetime).
+    """Return ({bot_label: BotStats}, {ua_token: UnrecognizedStats}) for lines
+    at/after cutoff (aware datetime).
 
-    `host`, if given, keeps only lines whose logged $host matches (see
-    host_matches) -- for when more than one site shares an access log. Lines
-    with no host field (written before `combined_extended`) are kept either
-    way: they predate the second site, so they can only be this one's.
+    The second dict holds self-declared bots that BOTS doesn't know (see
+    BOTLIKE_RE). `host`, if given, keeps only lines whose logged $host matches
+    (see host_matches) -- for when more than one site shares an access log.
+    Lines with no host field (written before `combined_extended`) are kept
+    either way: they predate the second site, so they can only be this one's.
     """
     stats = {}
+    unrecognized = {}
     cutoff_ts = cutoff.timestamp()
     for path in sorted(glob.glob(log_glob)):
         try:
@@ -329,12 +402,20 @@ def scan(log_glob, cutoff, host=None):
                     if not m:
                         continue
                     bot = match_bot(m.group("ua"))
+                    token = None
                     if bot is None:
-                        continue
+                        token = BOTLIKE_RE.search(m.group("ua"))
+                        if token is None:
+                            continue
                     if host and not host_matches(m.group("host"), host):
                         continue
                     when = parse_time(m.group("time"))
                     if when is None or when < cutoff:
+                        continue
+                    if token is not None:
+                        unrecognized.setdefault(
+                            token.group(0), UnrecognizedStats()).record(
+                                m.group("ip"), m.group("ua"))
                         continue
                     request = m.group("request").split()
                     method = request[0] if request else "?"
@@ -355,7 +436,7 @@ def scan(log_glob, cutoff, host=None):
         except OSError as e:
             print("warning: could not read {}: {}".format(path, e),
                   file=sys.stderr)
-    return stats
+    return stats, unrecognized
 
 
 def plural(n, noun):
@@ -695,6 +776,35 @@ def render_posts(a, max_pages):
     return lines
 
 
+def render_unrecognized(unrecognized):
+    """Self-declared bots BOTS doesn't know, busiest first, each with its
+    commonest full User-Agent (which usually carries an info URL to check)."""
+    if not unrecognized:
+        return []
+    shown = sorted(((tok, u) for tok, u in unrecognized.items()
+                    if not NOT_AI_RE.match(tok)),
+                   key=lambda kv: (-kv[1].requests, kv[0].lower()))
+    known = [u for tok, u in unrecognized.items() if NOT_AI_RE.match(tok)]
+    lines = ["UNRECOGNIZED BOTS  (self-declared crawlers not in BOTS -- check",
+             "                   whether any is an AI crawler worth adding)"]
+    for tok, u in shown[:MAX_UNRECOGNIZED]:
+        lines.append("  {}  --  {} · {}".format(
+            tok, plural(u.requests, "request"), plural(len(u.ips), "IP")))
+        lines += textwrap.wrap(u.uas.most_common(1)[0][0], width=76,
+                               initial_indent="      ",
+                               subsequent_indent="      ")
+    if len(shown) > MAX_UNRECOGNIZED:
+        lines.append("  ... and {} more".format(len(shown) - MAX_UNRECOGNIZED))
+    if known:
+        lines += textwrap.wrap(
+            "(plus {} from {} known non-AI crawler(s): search engines, SEO"
+            " tools, link previews)".format(
+                plural(sum(u.requests for u in known), "request"), len(known)),
+            width=76, initial_indent="  ", subsequent_indent="   ")
+    lines.append("")
+    return lines
+
+
 def _footer(saw_scanners=False):
     # The forgery caveat points at the scanner/forged-identity sections when
     # they're present, but those only render when something tripped them --
@@ -716,7 +826,7 @@ def _footer(saw_scanners=False):
 
 
 def build_report(stats, window_hours, log_glob, max_pages=MAX_PAGES,
-                 site=SITE):
+                 site=SITE, unrecognized=None):
     now = datetime.now(timezone.utc)
     analyses = [Analysis(label, s) for label, s in stats.items()]
     crawlers = sorted((a for a in analyses if not a.is_scanner()),
@@ -746,6 +856,8 @@ def build_report(stats, window_hours, log_glob, max_pages=MAX_PAGES,
         subject = "[AI crawlers] no hits in the last {}h -- {}".format(
             window_hours, site)
         lines.append("No self-identifying AI crawlers hit the site in this window.")
+        lines.append("")
+        lines += render_unrecognized(unrecognized)
         return subject, "\n".join(lines + _footer())
 
     # Lead with the number the fame-tracking is actually about: distinct pages
@@ -842,6 +954,8 @@ def build_report(stats, window_hours, log_glob, max_pages=MAX_PAGES,
                 ip, len(labs)))
         lines.append("")
 
+    lines += render_unrecognized(unrecognized)
+
     return subject, "\n".join(lines + _footer(bool(scanners)))
 
 
@@ -891,10 +1005,10 @@ def main():
 
     cutoff = datetime.now(timezone.utc) - timedelta(hours=args.window_hours)
     host = args.site if args.host is None else args.host
-    stats = scan(args.log_glob, cutoff, host or None)
+    stats, unrecognized = scan(args.log_glob, cutoff, host or None)
     total = sum(s.requests for s in stats.values())
     subject, body = build_report(stats, args.window_hours, args.log_glob,
-                                 args.max_pages, args.site)
+                                 args.max_pages, args.site, unrecognized)
     report = "{}\n\n{}".format(subject, body)
 
     written = None

@@ -12,6 +12,10 @@ User-Agent: Meta-ExternalAgent
 User-Agent: FacebookBot
 User-Agent: Bytespider
 User-Agent: cohere-ai
+User-Agent: KimiBot
+User-Agent: MistralAI-Training
+User-Agent: AI2Bot
+User-Agent: Amazonbot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /blog/source
 Allow: /
