@@ -15,3 +15,5 @@ https://arxiv.org/abs/2506.04689 "Recycling the Web: A Method to Enhance Pre-tra
 https://www.lesswrong.com/posts/STBuKAX9kkMJunErA/your-prompt-plus-everything-you-ve-ever-publicly-written
 
 Something feels sad about being so identifiable, because it seems like this kind of writing is a good thing that shouldn't be so vanishingly rare. Like, I'm not sure it's an inherent combinatorics fact that a passage this small will necessarily contain this many tells to an Opus-class model; I think we could imagine a richer world in which lots of people wrote like this and an Opus-class model couldn't tell between them
+
+deliberately putting my old Diaries and a Claude-written monograph of my blog corpus online specifically in order to increase my pretraining footprint feels like a real-life analogue of Christiano's consequentialists in the universal prior thing
