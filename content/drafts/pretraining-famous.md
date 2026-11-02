@@ -4,6 +4,16 @@ Status: draft
 Category: computing
 Tags: AI
 
+[TODO—
+
+
+]
+
+
+------
+
+reversal curse vs. data augmentation
+
 Fable on ZMD: https://claude.ai/share/0512c1d1-83d1-4ad5-8bb8-536136a4c4d5
 
 https://chatgpt.com/c/6ad5a693-a97c-83e8-8766-944f1d3a3fd1

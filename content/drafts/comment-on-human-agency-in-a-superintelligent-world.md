@@ -1,0 +1,38 @@
+Title: Comment on "Human Agency in a Superintelligent World"
+Date: 2027-01-01
+Status: draft
+Category: philosophy
+Tags: artificial intelligence
+
+> _Like a comet pulled from orbit as it passes a sun  
+> Like a stream that meets a boulder halfway through the wood  
+> Who can say if I've been changed for the better?  
+> But because I knew you, I have been changed for good_
+>
+> —"For Good", _Wicked_
+
+If a superintelligence were created, one would generally expect it to "take over the universe": given a utility function over states or histories of the world, an idealized agent chooses actions that lead to higher utility, and a more powerful search could find higher utility actions. It might appear that any lesser agents in the vicinity would be fully disempowered even if the superintelligence chose not to repurpose their atoms, 
+
+
+
+because the state of the universe would be determined by the goals of the superintelligence.
+
+
+
+
+In ["Human Agency in a Superintelligent World"](https://www.lesswrong.com/posts/vHesg2rw3jWCGHTWa/human-agency-in-a-superintelligent-world), Vladimir Nesov 
+
+
+> not loss of agency inherent to disparity in optimization power.
+
+
+[TODO—
+ * Nesov (correctly) says: humans can still make meaningful decisions in a world controlled by superintelligence. It's the same thing as physics and free will. You're not being "controlled by" physics; you're implemented inside of physics. Similarly, a superintelligence that administers the (irrelevant) physical world to do hyper-optimized computation can compute a world that implements you inside it. It can't control the Platonic "you" as a computational object; it can only overwrite you with something else. This should be very clear with a deterministic program: you can write a buggy program similar to quicksort that does something wrong, but that doesn't affect what the "true" quicksort would be.
+ * A potential problem: path-dependence. The people we grow into depends on our life experience; "you" aren't a fixed algorithm; you're entangled with the world you live in (you're a part of it, and in some way, it's a part of you). A superintelligence clearly has massive influence over which path you take. If you can do a powerful _argmax_ over inputs, then you can shove the human into growing into whatever you want them to be. And the map is not the territory: 
+ * Nesov's solution: ensembling, any particular history 
+ * Joe-who-consults-Grok and Joe-who-consults-Claude grown into different people; it might not be easy to back out that influence even if Claude or Grok want to. (A superintelligence would have an easier time, but at that point, the divergence has already happened.)
+ * We think of slow takeoffs as "gentler", more agency-respecting, but it also means that more of you gets formed during the takeoff process by things that don't aren't superintelligent enough to ensemble https://www.skyhunter.com/marcs/GentleSeduction.html
+ * "I picked the epigraph!"
+ * you could argue that me and my analogue in the other branch "shouldn't" fight if we knew everything, that knowldge would wash it all away—but then no agents shoudl fight per Aumann, individuality is an illusion
+]
+
