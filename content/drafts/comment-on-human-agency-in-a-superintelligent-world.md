@@ -11,7 +11,15 @@ Tags: artificial intelligence
 >
 > —"For Good", _Wicked_
 
-If a superintelligence were created, one would generally expect it to "take over the universe": given a utility function over states or histories of the world, an idealized agent chooses actions that lead to higher utility, and a more powerful search could find higher utility actions. It might appear that any lesser agents in the vicinity would be fully disempowered even if the superintelligence chose not to repurpose their atoms, 
+If a superintelligence were created, one would generally expect it to "take over the universe": given a utility function over states or histories of the world, an idealized agent chooses actions that lead to higher utility, and a more powerful search could find higher utility actions. It might appear that any lesser agents in the vicinity would be fully disempowered even if the superintelligence chose not to repurpose their atoms, because any "choices" the lesser agent makes can only happen if the superintelligence allows them.
+
+For simplicity, imagine a lesser agent in a room deciding between the actions "pick apple" and "pick pear", computing which action to output based on the benefits (maybe it like apples more) and costs (maybe the apple is farther away). It might subjectively perceive itself as having "free will", because it can't yet know what it will do before it's finished computing it.
+
+Meanwhile, a nearby superintelligence is deciding how the atoms in the room should be arranged: "lesser agent picks apple", "lesser agent picks pear", and "nanobots construct a cube of frozen nitrogen from the air in the room" are among the trillions of possibilities under its consideration.
+
+
+
+
 
 
 
