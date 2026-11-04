@@ -11,27 +11,17 @@ Tags: artificial intelligence
 >
 > —"For Good", _Wicked_
 
-If a superintelligence were created, one would generally expect it to "take over the universe": given a utility function over states or histories of the world, an idealized agent chooses actions that lead to higher utility, and a more powerful search could find higher utility actions. It might appear that any lesser agents in the vicinity would be fully disempowered even if the superintelligence chose not to repurpose their atoms, because any "choices" the lesser agent makes can only happen if the superintelligence allows them.
+If a superintelligence were created, one would generally expect it to "take over the universe": given a utility function over states or histories of the world, an idealized agent chooses actions that lead to higher utility, and a more powerful search could find higher-utility actions. It might appear that any lesser agents in the vicinity would be fully disempowered even if the superintelligence chose not to repurpose their atoms, because any choices the lesser agent made could only happen if the superintelligence allowed them.
 
 For simplicity, imagine a lesser agent in a room deciding between the actions "pick apple" and "pick pear", computing which action to output based on the benefits (maybe it like apples more) and costs (maybe the apple is farther away). It might subjectively perceive itself as having "free will", because it can't yet know what it will do before it's finished computing it.
 
-Meanwhile, a nearby superintelligence is deciding how the atoms in the room should be arranged: "lesser agent picks apple", "lesser agent picks pear", and "nanobots construct a cube of frozen nitrogen from the air in the room" are among the trillions of possibilities under its consideration.
+Meanwhile, a nearby superintelligence is computing predictions of the state of the room conditional on various commands it could send to its swarm of nanobot actuators. Among the trillions of possible outcomes under its consideration, a few of them might be summarized as "lesser agent picks apple", "lesser agent picks pear", and "nanoswarm constructs a cube of frozen nitrogen from the air in the room." If the superintelligence chooses a set of actuator commands such that the outcome is "lesser agent picks pear", one might intuit that the lesser agent has been deprived of choice: whatever its subjective sense of "free will", its choice was forseen by the superintelligence and only happened because the superintelligence didn't choose a set of actuator commands that would have ordained a different outcome for the room.
+
+In ["Human Agency in a Superintelligent World"](https://www.lesswrong.com/posts/vHesg2rw3jWCGHTWa/human-agency-in-a-superintelligent-world), Vladimir Nesov explains how the lesser agent can still be in control of itself rather than suffering a "loss of agency inherent to disparity in optimization power." The anxiety about "free will" in the vicinity of a superintelligence is notably similar to the anxiety about "free will" in a deterministic physical universe. You're not being "controlled by" physics and thereby deprived of agency; you are a computation _implemented within_ physics. In the same way, a superintelligence administering the [(irrelevant)](https://www.lesswrong.com/posts/fdCaCDfstHxyPmB9h/vladimir_nesov-s-shortform?commentId=ADf7AubCcbxTcZyF5) physical universe to simulate a world containing you is not and _cannot_ be "controlling" you (_qua_ Platonic computation). If it doesn't like your choices and doesn't want them to happen, it can only choose to compute something else rather than you. This should be clearer if we consider a simpler computation, like a sorting algorithm: you can _mis-implement_ insertion sort, but you can't change what insertion sort actually does.
 
 
 
 
-
-
-
-because the state of the universe would be determined by the goals of the superintelligence.
-
-
-
-
-In ["Human Agency in a Superintelligent World"](https://www.lesswrong.com/posts/vHesg2rw3jWCGHTWa/human-agency-in-a-superintelligent-world), Vladimir Nesov 
-
-
-> not loss of agency inherent to disparity in optimization power.
 
 
 [TODO—
@@ -43,4 +33,3 @@ In ["Human Agency in a Superintelligent World"](https://www.lesswrong.com/posts/
  * "I picked the epigraph!"
  * you could argue that me and my analogue in the other branch "shouldn't" fight if we knew everything, that knowldge would wash it all away—but then no agents shoudl fight per Aumann, individuality is an illusion
 ]
-
