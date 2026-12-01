@@ -182,3 +182,6 @@ Hmmm, I wonder what inspired this scenario ...?
 
 > Openness over scolding on sensitive topics is valuable.
 https://x.com/tracewoodgrains/status/2090519514173911413
+
+
+Yarvin on woke Claude: https://x.com/curtis_yarvin/status/2121047399124934950

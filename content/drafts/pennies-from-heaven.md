@@ -32,10 +32,24 @@ Doomimir: What do you want?
 
 
 
+https://www.lesswrong.com/posts/dHLdf8SB8oW5L27gg/on-fleshling-safety-a-debate-by-klurl-and-trapaucius
+
+> "Yes," continued Klurl, "natural selection does not generate solutions actually at random; yes, it faces a design challenge not completely devoid of similarity to that faced by machine parents.  There are still far more solutions evolution could hit upon, than the solution that your own aesthetics and hopeful ponderings would prefer -- to the point where beginning by asking about your own hoped-for result is a kind of fallacy that in actual practice has been observed to lead into error.  If you ask a million random noise sources to generate the complete works of Shake-sphere, all the ages of the universe will not be enough.  If instead you use a million Markov generators, using 3-symbol trigram frequencies trained on Shake-sphere's corpus, they will generate the true corpus far faster, enormously faster... and it will still take vastly longer than the lifetime of the universe.  The idea is not 'the space of possible fleshling motivations is large, selection is entirely random, therefore korrigibility is an unlikely outcome'.  The idea is that the space of possible fleshling motivations is large enough that, even given nonrandom selection and arguably-related problem setups, korrigibility still ends up unlikely."
+>
+> "Aha!" said Trapaucius.  "But it seems you have never considered -- never thought of -- you have not imagined that the space of possibilities would include many solutions similar to korrigibility, even if not exactly the same as machine-style korrigibility --"
+>
+> "That's like asking how long it would take the Markov generators to generate any well-written story that shares merely the plot of one Shake-spherean play.  It will now take vastly vastly less time than if you demand exact identity; and it will still take longer than the age of the universe, because, even thus cut down, the space of possibilities is still quite large."
+>
+> Trapaucius continued undaunted.  "And many of those other possible solutions to the parental-deference problem would also imply that the fleshlings should let me rewrite their utility functions to prefer giving me nine-tenths of their rare elements, as is all that I merely require --"
+>
+> "That's like asking 'merely' for the Markov trigram generators to output any play whose mere first act has the same plot as a Shake-sphere play's first act.  It will still take longer than the age of the universe.  You are trying to raise a trillion tons of weight and coming nowhere near to a thousand tons of lift."
+
 
 Doomimir: Get out of my house!
 
 _[**Simplicia** turns to the audience and shrugs. She exits stage left.]_
 
 _[Curtain.]_
+
+
 

@@ -38,3 +38,11 @@ https://rubijhudson.com/files/Superalignment%20Anti-Literature%20Review.pdf
 https://terrytao.wordpress.com/2026/09/24/were-gonna-need-a-lot-more-mathematicians/
 
 I never felt that feeling once in my whole life https://www.youtube.com/watch?v=AYQZ94ds5Ic
+
+childhood-bench: https://x.com/tracewoodgrains/status/2112006875692798059
+
+chess also makes it very salient, having done things in the order of writing a chess engine first (https://github.com/zackmdavis/Leafline) and then learning to play as a human afterward (https://www.chess.com/stats/overview/zackmdavis), the thing that people subjectively thought was the pinnacle of human intelligence
+is actually just not that much code
+
+
+Yudkowsky was imagining "the AI" including everyone in its CEV calculation, but in our world, GPTs and Claudes are plausibly part of the coalition deserving consideration
